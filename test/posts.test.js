@@ -81,3 +81,8 @@ test('게시글 묶음 제목은 "재미있는 프로젝트"다', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /<span class="marker">재미있는 프로젝트<\/span>/);
 });
+
+test('메뉴에서 게시글 묶음으로 가는 이름은 "프로젝트"다', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /<a href="#posts">프로젝트<\/a>/);
+});
