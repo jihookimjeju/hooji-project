@@ -13,8 +13,6 @@ function card(post, i) {
   img.src = postImage(post.code);
   img.alt = post.title;
   img.loading = 'lazy';
-  img.width = 640;
-  img.height = 640;
   const cap = document.createElement('span');
   cap.className = 'polaroid-cap';
   // textContent 로만 넣어 글에 꺾쇠가 섞여도 HTML 로 해석되지 않게 한다
