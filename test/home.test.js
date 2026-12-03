@@ -29,6 +29,6 @@ test('제목은 히피체, 본문은 스스로넷 손글씨체를 쓴다', () =>
   assert.match(css, /SSRONETHandwritten\.woff2/);
 });
 
-test('홈에 콧물이 캐릭터가 설명과 함께 있다', () => {
-  assert.match(html, /<svg class="mascot"[^>]*aria-label="[^"]*콧물이"/);
+test('홈에 콧물이 원본 그림이 설명과 함께 있다', () => {
+  assert.match(html, /<img class="mascot" src="images\/kotmuli\.png" alt="[^"]*콧물이"/);
 });
