@@ -29,6 +29,7 @@ test('제목은 히피체, 본문은 스스로넷 손글씨체를 쓴다', () =>
   assert.match(css, /SSRONETHandwritten\.woff2/);
 });
 
-test('홈에 콧물이 원본 그림이 설명과 함께 있다', () => {
-  assert.match(html, /<img class="mascot" src="images\/kotmuli\.jpg" alt="[^"]*콧물이"/);
+test('홈에 손 흔드는 콧물이 GIF 가 설명과 함께 있고, 움직임 줄이기 설정엔 원본 그림을 쓴다', () => {
+  assert.match(html, /<img class="mascot" src="images\/kotmuli-wave\.gif" alt="[^"]*콧물이"/);
+  assert.match(html, /<source srcset="images\/kotmuli\.jpg" media="\(prefers-reduced-motion: reduce\)">/);
 });

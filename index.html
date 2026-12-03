@@ -22,8 +22,12 @@
   <main>
     <!-- 홈: 첫눈에 '누가 · 무엇을' 하는지 보이게. 손글씨 제목 + 형광펜으로 핵심만 칠한다 -->
     <section id="home" class="page hero">
-      <!-- 콧물이: 후지가 그린 원본 그림을 그대로 쓴다(다시 그리거나 고치지 않는다) -->
-      <img class="mascot" src="images/kotmuli.jpg" alt="콧물을 흘리는 단발머리 아이 콧물이" width="336" height="300">
+      <!-- 콧물이: 후지가 그린 원본 그림에서 오른손만 까딱까딱 움직인 GIF.
+           움직임을 줄여 달라고 설정한 사람에겐 원본 그림(멈춘 것)을 보여 준다 -->
+      <picture>
+        <source srcset="images/kotmuli.jpg" media="(prefers-reduced-motion: reduce)">
+        <img class="mascot" src="images/kotmuli-wave.gif" alt="콧물을 흘리며 손을 흔드는 단발머리 아이 콧물이" width="316" height="294">
+      </picture>
       <p class="hello">안녕하세요, 후지예요 👋</p>
       <h1 class="hand">
         <span class="marker">재미있는 일</span>을<br>꾸밉니다
