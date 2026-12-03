@@ -180,25 +180,33 @@ a { color: inherit; }
 .card-tag { margin-top: auto; font-size: 0.85rem; color: var(--ink-soft); }
 .empty { color: var(--ink-soft); }
 
-/* 게시글: 인스타 임베드는 폭이 326px 아래로 줄지 않아, 칸 최소 폭을 그에 맞춘다 */
+/* 게시글: 공책에 붙인 폴라로이드 사진 */
 .post-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(326px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 28px 20px;
   align-items: start;
 }
-.post-grid .instagram-media {
-  margin: 0 !important;
-  min-width: 0 !important;
-  width: 100% !important;
-  padding: 16px;
-  background: var(--paper);
-  border: 2px solid var(--ink) !important;
-  border-radius: var(--radius-wobbly) !important;
+.polaroid {
+  margin: 0;
+  padding: 10px 10px 14px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 4px 0 var(--ink);
+  transition: transform 0.15s;
 }
-.more { margin-top: 24px; }
+.polaroid:hover { transform: rotate(0) translateY(-3px); }
+.polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.polaroid figcaption { display: flex; flex-direction: column; gap: 2px; padding-top: 10px; }
+.polaroid strong { font-family: var(--font-hand); font-weight: 400; font-size: 1.3rem; line-height: 1.3; }
+.polaroid-summary { font-size: 0.95rem; line-height: 1.5; }
+.polaroid time { font-size: 0.85rem; color: var(--ink-soft); }
+.more { margin-top: 28px; }
 @media (max-width: 600px) {
-  .post-grid { grid-template-columns: 1fr; }
+  .post-grid { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .polaroid { padding: 6px 6px 10px; }
+  .polaroid strong { font-size: 1.1rem; }
+  .polaroid-summary { font-size: 0.85rem; }
 }
 
 /* 연락: 편지 봉투 카드 + 손글씨 밑줄 링크 목록 */
