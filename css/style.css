@@ -1,3 +1,18 @@
+/* 글꼴: 눈누 '삐뚤빼뚤' 묶음에서 고른 두 손글씨체(둘 다 상업적 무료 사용 가능).
+   제목은 히피체(AI올컷, OFL 1.1), 본문은 스스로넷 손글씨체. 파일은 눈누가 안내한 jsDelivr 주소를 쓴다. */
+@font-face {
+  font-family: 'Hippie';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610081905@hippie/hippie/hippie_히피체.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SSRONETHandwritten';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2402_1@1.0/SSRONETHandwritten.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* 색 · 모서리 · 글꼴은 여기 토큰 한 곳에서만 정한다 */
 :root {
   --paper: #fbf7ee;
@@ -11,8 +26,10 @@
   --sky: #d7e9ff;
   --lemon: #fff3c4;
   --radius-wobbly: 255px 15px 225px 15px / 15px 225px 15px 255px;
-  --font-hand: 'Gaegu', cursive;
-  --font-body: 'Gowun Dodum', system-ui, sans-serif;
+  --crayon-pink: #c8336f; /* 콧물이 티셔츠 색 */
+  --crayon-blue: #6fb3e0; /* 콧물이 콧물 색 */
+  --font-hand: 'Hippie', cursive;
+  --font-body: 'SSRONETHandwritten', system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -33,7 +50,7 @@ body {
 
 a { color: inherit; }
 
-.hand { font-family: var(--font-hand); font-weight: 700; }
+.hand { font-family: var(--font-hand); font-weight: 400; }
 
 /* 위쪽 바: 스크롤해도 따라오게 */
 .topbar {
@@ -51,7 +68,7 @@ a { color: inherit; }
 }
 .logo {
   font-family: var(--font-hand);
-  font-weight: 700;
+  font-weight: 400;
   font-size: 1.6rem;
   text-decoration: none;
 }
@@ -78,6 +95,19 @@ a { color: inherit; }
 }
 
 .lead { font-size: 1.15rem; margin: 0 0 28px; }
+
+/* 콧물이: 넓은 화면에선 소개 글 오른쪽에 살짝 기울여 붙이고, 좁은 화면에선 글 위로 올린다 */
+.hero { position: relative; }
+.mascot {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: min(300px, 34vw);
+  transform: translateY(-60%) rotate(4deg);
+}
+@media (max-width: 760px) {
+  .mascot { position: static; width: 170px; margin-bottom: 8px; transform: rotate(-3deg); }
+}
 
 .stickers { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .sticker {
@@ -145,7 +175,7 @@ a { color: inherit; }
 .card-story { background: var(--pink); }
 .card-book { background: var(--mint); }
 .card-emoji { font-size: 1.8rem; }
-.card-title { font-family: var(--font-hand); font-size: 1.35rem; line-height: 1.3; }
+.card-title { font-family: var(--font-hand); font-size: 1.35rem; line-height: 1.3; font-weight: 400; }
 .card-tag { margin-top: auto; font-size: 0.85rem; color: var(--ink-soft); }
 .empty { color: var(--ink-soft); }
 

@@ -20,3 +20,15 @@ test('홈 섹션과 그곳으로 가는 메뉴가 있다', () => {
   assert.match(html, /<section id="home"/);
   assert.match(html, /href="#home"/);
 });
+
+test('제목은 히피체, 본문은 스스로넷 손글씨체를 쓴다', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  assert.match(css, /--font-hand: 'Hippie'/);
+  assert.match(css, /--font-body: 'SSRONETHandwritten'/);
+  assert.match(css, /hippie_히피체\.woff2/);
+  assert.match(css, /SSRONETHandwritten\.woff2/);
+});
+
+test('홈에 콧물이 캐릭터가 설명과 함께 있다', () => {
+  assert.match(html, /<svg class="mascot"[^>]*aria-label="[^"]*콧물이"/);
+});
