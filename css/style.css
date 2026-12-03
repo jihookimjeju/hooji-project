@@ -1,0 +1,110 @@
+/* 색 · 모서리 · 글꼴은 여기 토큰 한 곳에서만 정한다 */
+:root {
+  --paper: #fbf7ee;
+  --line: #e6dfcf;
+  --margin: #f2b8b0;
+  --ink: #2f2a24;
+  --ink-soft: #6b6255;
+  --marker: #fff27a;
+  --pink: #ffd6e0;
+  --mint: #d4f3e2;
+  --sky: #d7e9ff;
+  --lemon: #fff3c4;
+  --radius-wobbly: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --font-hand: 'Gaegu', cursive;
+  --font-body: 'Gowun Dodum', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+/* 줄 노트 바탕 + 왼쪽 빨간 여백선: 공책에 적은 느낌 */
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.75;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent 39px, var(--margin) 39px, var(--margin) 41px, transparent 41px),
+    repeating-linear-gradient(transparent 0 31px, var(--line) 31px 32px);
+}
+
+a { color: inherit; }
+
+.hand { font-family: var(--font-hand); font-weight: 700; }
+
+/* 위쪽 바: 스크롤해도 따라오게 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 24px 12px 56px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  border-bottom: 2px dashed var(--line);
+}
+.logo {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.6rem;
+  text-decoration: none;
+}
+.nav { display: flex; gap: 14px; font-family: var(--font-hand); font-size: 1.25rem; }
+.nav a { text-decoration: none; }
+.nav a:hover { text-decoration: underline wavy var(--margin); }
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 64px 24px 64px 56px;
+}
+
+/* 홈 */
+.hero { min-height: 82vh; display: flex; flex-direction: column; justify-content: center; }
+.hello { margin: 0; font-size: 1.1rem; color: var(--ink-soft); }
+.hero h1 { margin: 8px 0 16px; font-size: clamp(2.8rem, 9vw, 5rem); line-height: 1.15; }
+
+/* 형광펜: 글자 아래쪽 절반만 칠해 손으로 그은 듯하게 */
+.marker {
+  background: linear-gradient(transparent 45%, var(--marker) 45%, var(--marker) 92%, transparent 92%);
+  padding: 0 4px;
+}
+
+.lead { font-size: 1.15rem; margin: 0 0 28px; }
+
+.stickers { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.sticker {
+  padding: 6px 16px;
+  background: var(--lemon);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-wobbly);
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+}
+.sticker:nth-child(2) { background: var(--pink); }
+.sticker:nth-child(3) { background: var(--mint); }
+.sticker:nth-child(4) { background: var(--sky); }
+.tilt-l { transform: rotate(-2deg); }
+.tilt-r { transform: rotate(2deg); }
+
+.doodle-note { margin-top: 40px; font-size: 1.3rem; color: var(--ink-soft); }
+
+.footer {
+  padding: 24px 24px 32px 56px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* 모바일: 여백선 안쪽으로 글이 들어가지 않게 왼쪽 여백만 유지 */
+@media (max-width: 600px) {
+  .topbar { padding: 10px 16px 10px 52px; }
+  .page { padding: 48px 16px 48px 52px; }
+  .lead br { display: none; }
+}

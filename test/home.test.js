@@ -1,0 +1,22 @@
+// 홈 화면에 꼭 있어야 할 것들이 빠지지 않았는지 HTML 글자로 확인한다(브라우저 없이 빠르게).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+
+test('한국어 문서이고 모바일 화면 폭을 따른다', () => {
+  assert.match(html, /<html lang="ko">/);
+  assert.match(html, /name="viewport" content="width=device-width/);
+});
+
+test('사이트 이름과 소개 문장이 있다', () => {
+  assert.match(html, /<title>후지 프로젝트<\/title>/);
+  assert.match(html, /재미있는 일/);
+  assert.match(html, /꾸밉니다/);
+});
+
+test('홈 섹션과 그곳으로 가는 메뉴가 있다', () => {
+  assert.match(html, /<section id="home"/);
+  assert.match(html, /href="#home"/);
+});
