@@ -15,6 +15,7 @@
     <a class="logo" href="#home">후지 프로젝트</a>
     <nav class="nav" aria-label="섹션 이동">
       <a href="#home">소개</a>
+      <a href="#works">꾸민 것들</a>
     </nav>
   </header>
 
@@ -35,12 +36,23 @@
         <li class="sticker tilt-l">📚 책 쓰기</li>
         <li class="sticker tilt-r">🎥 기록하기</li>
       </ul>
-      <p class="doodle-note hand">↓ 꾸민 것들 구경하기</p>
+      <a class="doodle-note hand" href="#works">↓ 꾸민 것들 구경하기</a>
+    </section>
+
+    <!-- 작업 · 활동 모음: 카드 내용은 js/works.js 에서 그린다 -->
+    <section id="works" class="page">
+      <h2 class="hand section-title"><span class="marker">꾸민 것들</span></h2>
+      <p class="section-lead">놀고, 듣고, 쓰면서 만든 것들이에요. 카드를 누르면 새 창으로 열려요.</p>
+      <div id="work-tabs" class="tabs" role="group" aria-label="묶음 고르기"></div>
+      <div id="work-grid" class="grid">
+        <noscript><p class="empty">목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
     <p>© 2026 후지 프로젝트 · 손으로 그리듯 만들었어요</p>
   </footer>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
