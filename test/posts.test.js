@@ -76,3 +76,10 @@ test('화면에 게시글 창과 그 스크립트가 있다', () => {
   assert.match(html, /aria-label="다음 글"/);
   assert.match(html, /src="js\/story\.js"/);
 });
+
+test('게시글 본문에 다른 사람의 인스타 계정(@아이디)이 없다', async () => {
+  const { POST_TEXTS } = await import('../js/post-texts.js');
+  for (const [code, text] of Object.entries(POST_TEXTS)) {
+    assert.doesNotMatch(text, /@[A-Za-z0-9._]{2,}/, code);
+  }
+});
