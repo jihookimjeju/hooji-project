@@ -2,18 +2,30 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { KINDS, WORKS, filterWorks, countByKind } from '../js/works.js';
+import { POSTS } from '../js/posts.js';
 
-test('모든 작업은 정해진 묶음 · 제목 · https 주소를 가진다', () => {
+test('모든 작업은 정해진 묶음 · 제목과, https 주소나 사이트 안 게시글 중 하나를 가진다', () => {
   const ids = KINDS.map((k) => k.id);
+  const codes = POSTS.map((p) => p.code);
   for (const w of WORKS) {
     assert.ok(ids.includes(w.kind) && w.kind !== 'all', w.title);
     assert.ok(w.title.trim(), '제목이 비었다');
-    assert.match(w.url, /^https:\/\//, w.title);
+    assert.ok(Boolean(w.url) !== Boolean(w.post), `${w.title}: url 과 post 중 하나만`);
+    if (w.url) assert.match(w.url, /^https:\/\//, w.title);
+    if (w.post) assert.ok(codes.includes(w.post), `${w.title}: 없는 게시글 ${w.post}`);
   }
 });
 
 test('주소에 추적용 꼬리표(utm, igsh, si)가 남아 있지 않다', () => {
-  for (const w of WORKS) assert.doesNotMatch(w.url, /[?&](utm_|igsh|si=|hvrq)/, w.title);
+  for (const w of WORKS.filter((x) => x.url)) {
+    assert.doesNotMatch(w.url, /[?&](utm_|igsh|si=|hvrq)/, w.title);
+  }
+});
+
+test('비공개로 바뀌는 @serendipity_jj411 인스타로 가는 카드가 없다', () => {
+  for (const w of WORKS.filter((x) => x.url)) {
+    assert.doesNotMatch(w.url, /instagram\.com\/serendipity_jj411/, w.title);
+  }
 });
 
 test('묶음으로 거르면 그 묶음만 나온다', () => {

@@ -1,6 +1,7 @@
 // 작업 · 활동 목록. litt.ly/hoojiproject 의 묶음(이렇게 놀아요 / 나와 주변사람들 이야기 / 만든 책들)과
 // 인스타 하이라이트를 따랐다. 새 활동은 여기 한 줄만 더하면 화면에 나온다.
-const INSTA = 'https://www.instagram.com/serendipity_jj411/';
+// 바깥으로 가는 건 url, 사이트 안 게시글 창으로 여는 건 post(posts.js 의 code).
+// @serendipity_jj411 은 비공개로 바뀌므로 그 계정 주소는 쓰지 않는다.
 
 export const KINDS = [
   { id: 'all', label: '전부' },
@@ -13,10 +14,10 @@ export const WORKS = [
   { kind: 'play', emoji: '🦦', title: '듀더지', tag: '프로젝트 그룹', url: 'https://app.notion.com/p/serendipityalways/41d3ffbbd252801ba5d2d63063f7af74' },
   { kind: 'play', emoji: '❤️', title: '아 뭐하고 놀지?', tag: '데이트 추천 사이트', url: 'https://jihookimjeju.github.io/mwohago/' },
   { kind: 'play', emoji: '👖', title: '패션독서모임', tag: '모임 · 웹사이트', url: 'https://fashion-book-club.vercel.app/' },
-  { kind: 'play', emoji: '🍞', title: '노릇노릇 토스트를 먹자!', tag: '인스타 하이라이트', url: INSTA },
-  { kind: 'play', emoji: '📒', title: '백일기장', tag: '인스타 하이라이트', url: INSTA },
-  { kind: 'play', emoji: '🎀', title: '미미클럽', tag: '인스타 하이라이트', url: INSTA },
-  { kind: 'play', emoji: '✨', title: '매력을 찾아드립니다', tag: '인스타 하이라이트', url: INSTA },
+  { kind: 'play', emoji: '🍞', title: '노릇노릇 토스트를 먹자!', tag: '모임', post: 'DcQeu-gGO6H' },
+  { kind: 'play', emoji: '📒', title: '백일기장', tag: '100일 일기 모임', post: 'DdeKEQ5hiCH' },
+  { kind: 'play', emoji: '🎀', title: '미미클럽', tag: '미루기를 미루기 클럽', post: 'Dac64peptm5' },
+  { kind: 'play', emoji: '✨', title: '매력을 찾아드립니다', tag: '모임', post: 'DY6iHbtyEw7' },
   { kind: 'story', emoji: '✏️', title: '출발선에 발을 딛기 전', tag: '블로그', url: 'https://m.blog.naver.com/hoo-ji' },
   { kind: 'story', emoji: '🗨️', title: '어떤 사람들', tag: '인터뷰집', url: 'https://buttoned-eustoma-73a.notion.site/vol-1-127f7985c88980e0bfb1e0f1485821aa' },
   { kind: 'story', emoji: '📹', title: '후지로그', tag: '영상', url: 'https://www.instagram.com/hoolog_/' },

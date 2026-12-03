@@ -1,5 +1,6 @@
 // 화면 그리기만 한다. 거르기 · 세기 계산은 works.js 의 순수 함수에 맡겨 따로 테스트한다.
 import { KINDS, WORKS, filterWorks, countByKind } from './works.js';
+import { postHash } from './posts.js';
 
 const tabs = document.querySelector('#work-tabs');
 const grid = document.querySelector('#work-grid');
@@ -28,9 +29,14 @@ function renderGrid(kind) {
   list.forEach((w, i) => {
     const a = document.createElement('a');
     a.className = `card card-${w.kind} ${i % 2 ? 'tilt-r' : 'tilt-l'}`;
-    a.href = w.url;
-    a.target = '_blank';
-    a.rel = 'noopener';
+    if (w.post) {
+      // 사이트 안 게시글 창(story.js)으로 연다 — 인스타가 비공개여도 볼 수 있게
+      a.href = postHash(w.post);
+    } else {
+      a.href = w.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
     // textContent 로만 넣어 데이터에 꺾쇠가 섞여도 HTML 로 해석되지 않게 한다
     const emoji = document.createElement('span');
     emoji.className = 'card-emoji';

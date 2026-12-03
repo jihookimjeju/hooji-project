@@ -45,3 +45,34 @@ test('화면에 게시글 섹션 · 메뉴 · 더 보기가 있고 인스타 임
   assert.match(html, /id="post-more"/);
   assert.doesNotMatch(html, /instagram\.com\/embed\.js/);
 });
+
+test('모든 게시글에 본문이 있다', async () => {
+  const { POST_TEXTS } = await import('../js/post-texts.js');
+  for (const p of POSTS) assert.ok(POST_TEXTS[p.code]?.trim(), `본문 없음: ${p.code}`);
+});
+
+test('게시글 창 주소 #post-코드 를 만들고 다시 순서로 읽는다', async () => {
+  const { postHash, indexFromHash } = await import('../js/posts.js');
+  const posts = [{ code: 'a' }, { code: 'b-1' }];
+  assert.equal(postHash('b-1'), '#post-b-1');
+  assert.equal(indexFromHash('#post-b-1', posts), 1);
+  assert.equal(indexFromHash('#post-없음', posts), -1);
+  assert.equal(indexFromHash('#posts', posts), -1);
+  assert.equal(indexFromHash('', posts), -1);
+});
+
+test('스토리 넘기기: 처음 앞은 처음에 머물고, 마지막 다음은 닫기(-1)', async () => {
+  const { stepIndex } = await import('../js/posts.js');
+  assert.equal(stepIndex(0, 1, 3), 1);
+  assert.equal(stepIndex(0, -1, 3), 0);
+  assert.equal(stepIndex(2, 1, 3), -1);
+  assert.equal(stepIndex(2, -1, 3), 1);
+});
+
+test('화면에 게시글 창과 그 스크립트가 있다', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /<dialog id="story"/);
+  assert.match(html, /aria-label="이전 글"/);
+  assert.match(html, /aria-label="다음 글"/);
+  assert.match(html, /src="js\/story\.js"/);
+});

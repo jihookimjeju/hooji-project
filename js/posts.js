@@ -26,6 +26,30 @@ export function latestPosts(posts, count = posts.length) {
   return [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, count);
 }
 
+// 게시글 창은 주소 끝 '#post-코드' 로 연다. 카드 어디서 눌러도 같은 방식이라 서로 몰라도 된다.
+export function postHash(code) {
+  return `#post-${code}`;
+}
+
+// '#post-코드' → 그 게시글의 순서(못 찾으면 -1)
+export function indexFromHash(hash, posts) {
+  if (!hash.startsWith('#post-')) return -1;
+  let code;
+  try {
+    code = decodeURIComponent(hash.slice('#post-'.length));
+  } catch {
+    return -1; // '%' 가 잘못 붙은 주소 등
+  }
+  return posts.findIndex((p) => p.code === code);
+}
+
+// 스토리처럼 앞뒤로 넘기기. 처음보다 앞은 처음에 머물고, 마지막 다음은 -1(창 닫기).
+export function stepIndex(index, delta, total) {
+  const next = index + delta;
+  if (next >= total) return -1;
+  return Math.max(0, next);
+}
+
 // '2026-11-19' → '2026.11.19' (화면에 보이는 날짜 모양)
 export function formatDate(date) {
   return date.replaceAll('-', '.');

@@ -71,17 +71,35 @@
         <span>리틀리 페이지의 '협업 제안' 버튼으로 보내 주세요</span>
       </a>
       <ul class="links">
-        <li><a href="https://www.instagram.com/serendipity_jj411/" target="_blank" rel="noopener">📷 인스타그램 @serendipity_jj411</a></li>
         <li><a href="https://m.blog.naver.com/hoo-ji" target="_blank" rel="noopener">✏️ 블로그 · 출발선에 발을 딛기 전</a></li>
         <li><a href="https://litt.ly/hoojiproject" target="_blank" rel="noopener">🔗 모든 링크 · litt.ly/hoojiproject</a></li>
       </ul>
     </section>
   </main>
 
+  <!-- 게시글 창: 인스타 스토리처럼 넘겨 본다. 내용은 js/story.js 가 채운다 -->
+  <dialog id="story" class="story" aria-label="게시글 보기">
+    <div class="story-bars" aria-hidden="true"></div>
+    <header class="story-head">
+      <img class="story-avatar" src="images/kotmuli.jpg" alt="" width="36" height="36">
+      <span class="story-who">후지</span>
+      <time class="story-date"></time>
+      <button class="story-close" type="button" aria-label="닫기">✕</button>
+    </header>
+    <div class="story-photo">
+      <img class="story-img" src="" alt="" width="640" height="640">
+      <button class="story-prev" type="button" aria-label="이전 글"></button>
+      <button class="story-next" type="button" aria-label="다음 글"></button>
+    </div>
+    <h3 class="story-title hand"></h3>
+    <p class="story-text"></p>
+  </dialog>
+
   <footer class="footer">
     <p>© 2026 후지 프로젝트 · 손으로 그리듯 만들었어요</p>
   </footer>
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/posts-view.js"></script>
+  <script type="module" src="js/story.js"></script>
 </body>
 </html>

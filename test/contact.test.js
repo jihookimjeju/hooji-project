@@ -10,10 +10,14 @@ test('연락 섹션과 메뉴가 있다', () => {
   assert.match(html, /href="#contact"/);
 });
 
-test('협업 제안 · 인스타 · 블로그 링크가 있다', () => {
+test('협업 제안 · 블로그 · 리틀리 링크가 있다', () => {
   assert.match(contact, /협업 제안/);
-  assert.match(contact, /instagram\.com\/serendipity_jj411/);
   assert.match(contact, /blog\.naver\.com\/hoo-ji/);
+  assert.match(contact, /litt\.ly\/hoojiproject/);
+});
+
+test('비공개로 바뀌는 @serendipity_jj411 인스타로 가는 링크가 없다', () => {
+  assert.doesNotMatch(html, /href="[^"]*instagram\.com\/serendipity_jj411/);
 });
 
 test('새 창 링크는 모두 rel="noopener" 를 붙인다', () => {
