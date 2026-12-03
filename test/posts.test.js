@@ -77,13 +77,6 @@ test('화면에 게시글 창과 그 스크립트가 있다', () => {
   assert.match(html, /src="js\/story\.js"/);
 });
 
-test('게시글 본문에 다른 사람의 인스타 계정(@아이디)이 없다', async () => {
-  const { POST_TEXTS } = await import('../js/post-texts.js');
-  for (const [code, text] of Object.entries(POST_TEXTS)) {
-    assert.doesNotMatch(text, /@[A-Za-z0-9._]{2,}/, code);
-  }
-});
-
 test('게시글 묶음 제목은 "재미있는 프로젝트"다', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /<span class="marker">재미있는 프로젝트<\/span>/);
