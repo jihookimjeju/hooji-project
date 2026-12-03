@@ -101,7 +101,10 @@ a { color: inherit; }
   top: 50%;
   right: 0;
   width: min(300px, 34vw);
+  height: auto; /* 원본 비율 그대로 */
   transform: translateY(-60%);
+  /* 그림 파일은 그대로 두고, 흰 바탕만 공책 색에 스며들게 보여 준다 */
+  mix-blend-mode: multiply;
 }
 @media (max-width: 760px) {
   .mascot { position: static; width: 170px; margin-bottom: 8px; transform: none; }
